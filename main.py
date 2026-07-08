@@ -8,6 +8,9 @@ app = FastAPI()
 
 
 # Your assigned CORS origin
+from fastapi.middleware.cors import CORSMiddleware
+
+
 allowed_origin = "https://dash-04pcb3.example.com"
 
 
@@ -15,26 +18,23 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[allowed_origin],
     allow_credentials=True,
-    allow_methods=["GET", "OPTIONS"],
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
 
 # Middleware for required headers
 @app.middleware("http")
-async def add_process_headers(request: Request, call_next):
+async def add_headers(request: Request, call_next):
 
-    start_time = time.time()
+    start = time.time()
 
     response = await call_next(request)
 
-    process_time = time.time() - start_time
+    duration = time.time() - start
 
     response.headers["X-Request-ID"] = str(uuid.uuid4())
-
-    response.headers["X-Process-Time"] = str(
-        round(process_time, 6)
-    )
+    response.headers["X-Process-Time"] = str(round(duration, 6))
 
     return response
 
