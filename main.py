@@ -61,7 +61,7 @@ def calculate_stats(values: str):
 
 
     return {
-        "email": "24F2007664@ds.study.iitm.in",
+        "email": "24f2007664@ds.study.iitm.ac.in",
         "count": count,
         "sum": total,
         "min": minimum,
